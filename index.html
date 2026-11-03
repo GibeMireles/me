@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20260826">
+    <link rel="stylesheet" href="style.css?v=20261103g">
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6788P04D11"></script>
     <script>
@@ -128,213 +128,218 @@
     </div>
 </section>
 
-<section id="proyectos" class="section pcarousel-section">
+<section id="proyectos" class="section projects-hub">
     <div class="container">
         <h2 class="section-title" data-en="Projects">Proyectos</h2>
-        <p class="section-subtitle" data-en="Real work with companies in hospitality, events, retail, and education.">Trabajo real con empresas de hospedaje, eventos, retail y educación.</p>
-    </div>
-    <div class="pcarousel">
-        <button type="button" class="carousel__arrow carousel__arrow--prev" data-pcarousel-prev aria-label="Anterior" data-aria-en="Previous">&#8249;</button>
-        <div class="pcarousel__viewport">
-            <div class="pcarousel__track" data-pcarousel-track>
+        <p class="section-subtitle" data-en="Real work with companies in hospitality, events, retail, education, healthcare, and the environment.">Trabajo real con empresas de hospedaje, eventos, retail, educación, salud y medio ambiente.</p>
+        <div class="hub-grid">
+            <article class="hub-tile">
+                <img class="hub-tile__shot" data-shot-src="assets/trama_evidencia.webp" alt="">
+                <img class="hub-tile__logo" loading="lazy" src="assets/trama.png" alt="">
+                <div class="hub-tile__info">
+                    <span class="hub-tile__tag" data-en="Dashboard · Events">Dashboard · Eventos</span>
+                    <h3 class="hub-tile__name"><button type="button" class="hub-tile__open" data-hub-open aria-haspopup="dialog">Trama</button></h3>
+                </div>
+                <div class="hub-detail" data-hub-detail hidden>
+                    <img class="hub-detail__shot" loading="lazy" src="assets/trama_evidencia.webp" alt="Evidencia del dashboard de reportería comercial" data-alt-en="Commercial reporting dashboard screenshot">
+                    <span class="hub-detail__eyebrow" data-en="Dashboard">Dashboard</span>
+                    <h3 data-en="Commercial Reporting Dashboard">Dashboard de Reportería Comercial</h3>
+                    <p class="hub-detail__desc" data-en="Comprehensive reporting system for an event-venues company with 4 locations (Casa Faller, Kantoyná, Salina-Santa Lucía, Hunxectamán). Automatic daily sync from Kommo CRM and Meta Ads into Supabase via GitHub Actions. An 8-sheet dashboard: executive summary, sales funnel, conversion heatmap, and ROAS.">Sistema de reportería integral para empresa de venues de eventos con 4 sedes (Casa Faller, Kantoyná, Salina-Santa Lucía, Hunxectamán). Sincronización diaria automática desde Kommo CRM y Meta Ads hacia Supabase vía GitHub Actions. Dashboard con 8 hojas: resumen ejecutivo, funnel comercial, heatmap de conversión y ROAS.</p>
+                    <div class="hub-detail__result"><span class="hub-detail__result-label" data-en="Result">Resultado</span><p data-en="All 4 venues in one dashboard, updated automatically every day.">Las 4 sedes se consultan en un solo tablero, actualizado a diario de forma automática.</p></div>
+                    <div class="hub-detail__stack"><span class="hub-chip">Python</span><span class="hub-chip">Supabase</span><span class="hub-chip">Looker Studio</span><span class="hub-chip">Kommo CRM</span><span class="hub-chip">Meta Ads API</span><span class="hub-chip">GitHub Actions</span></div>
+                </div>
+            </article>
 
-                <article class="pcard">
-                    <div class="pcard__media">
-                        <img class="pcard__screenshot" loading="lazy" src="assets/rinconada_evidencia.png" alt="Evidencia del dashboard hotelero de Rinconada">
-                        <img class="pcard__logo" loading="lazy" src="assets/rinconada.png" alt="Rinconada">
-                    </div>
-                    <div class="pcard__body">
-                        <span class="pcard__eyebrow" data-en="Dashboard">Dashboard</span>
-                        <h3 data-en="Hotel Dashboard">Dashboard Hotelero</h3>
-                        <p class="pcard__desc" data-en="Operational analytics dashboard for Hotel Rinconada del Convento in Yucatán. Data extracted via the Cloudbeds (PMS) API, processed with Python, modeled in Supabase, and visualized in Looker Studio. Metrics: occupancy, revenue, RevPAR, and trends.">Dashboard de analítica operativa para Hotel Rinconada del Convento en Yucatán. Extracción de datos vía API de Cloudbeds (PMS), procesamiento con Python, modelado en Supabase y visualización en Looker Studio. Métricas: ocupación, ingresos, RevPAR y tendencias.</p>
-                        <button type="button" class="pcard__case" data-toggle-desc aria-expanded="false">Ver más →</button>
-                        <div class="pcard__stack">
-                            <span class="pcard__badge">Python</span>
-                            <span class="pcard__badge">Cloudbeds API</span>
-                            <span class="pcard__badge">Supabase</span>
-                            <span class="pcard__badge">Looker Studio</span>
-                        </div>
-                    </div>
-                </article>
+            <article class="hub-tile">
+                <img class="hub-tile__shot" data-shot-src="assets/rinconada_evidencia.webp" alt="">
+                <img class="hub-tile__logo" loading="lazy" src="assets/rinconada.png" alt="">
+                <div class="hub-tile__info">
+                    <span class="hub-tile__tag" data-en="Dashboard · Hospitality">Dashboard · Hospedaje</span>
+                    <h3 class="hub-tile__name"><button type="button" class="hub-tile__open" data-hub-open aria-haspopup="dialog">Hotel Rinconada</button></h3>
+                </div>
+                <div class="hub-detail" data-hub-detail hidden>
+                    <img class="hub-detail__shot" loading="lazy" src="assets/rinconada_evidencia.webp" alt="Evidencia del dashboard hotelero de Rinconada" data-alt-en="Rinconada hotel dashboard screenshot">
+                    <span class="hub-detail__eyebrow" data-en="Dashboard">Dashboard</span>
+                    <h3 data-en="Hotel Dashboard">Dashboard Hotelero</h3>
+                    <p class="hub-detail__desc" data-en="Operational analytics dashboard for Hotel Rinconada del Convento in Yucatán. Data extracted via the Cloudbeds (PMS) API, processed with Python, modeled in Supabase, and visualized in Looker Studio. Metrics: occupancy, revenue, RevPAR, and trends.">Dashboard de analítica operativa para Hotel Rinconada del Convento en Yucatán. Extracción de datos vía API de Cloudbeds (PMS), procesamiento con Python, modelado en Supabase y visualización en Looker Studio. Métricas: ocupación, ingresos, RevPAR y tendencias.</p>
+                    <div class="hub-detail__result"><span class="hub-detail__result-label" data-en="Result">Resultado</span><p data-en="Occupancy, revenue, and RevPAR in one dashboard, with data straight from Cloudbeds.">Ocupación, ingresos y RevPAR reunidos en un solo tablero, con datos directos de Cloudbeds.</p></div>
+                    <div class="hub-detail__stack"><span class="hub-chip">Python</span><span class="hub-chip">Cloudbeds API</span><span class="hub-chip">Supabase</span><span class="hub-chip">Looker Studio</span></div>
+                </div>
+            </article>
 
-                <article class="pcard">
-                    <div class="pcard__media">
-                        <img class="pcard__screenshot" loading="lazy" src="assets/samas_evidencia.png" alt="Evidencia del dashboard hotelero de Samas">
-                        <img class="pcard__logo" loading="lazy" src="assets/samas.png" alt="Samas">
-                    </div>
-                    <div class="pcard__body">
-                        <span class="pcard__eyebrow" data-en="Dashboard">Dashboard</span>
-                        <h3 data-en="Hotel Dashboard">Dashboard Hotelero</h3>
-                        <p class="pcard__desc" data-en="Operational analytics dashboard for Hotel Samas in Yucatán. Data extracted via the Cloudbeds (PMS) API, processed with Python, modeled in Supabase, and visualized in Looker Studio. Metrics: occupancy, revenue, and marketing campaign reach and conversion.">Dashboard de analítica operativa para Hotel Samas en Yucatán. Extracción de datos vía API de Cloudbeds (PMS), procesamiento con Python, modelado en Supabase y visualización en Looker Studio. Métricas: ocupación, ingresos, y alcance/conversión de campañas de marketing.</p>
-                        <button type="button" class="pcard__case" data-toggle-desc aria-expanded="false">Ver más →</button>
-                        <div class="pcard__stack">
-                            <span class="pcard__badge">Python</span>
-                            <span class="pcard__badge">Cloudbeds API</span>
-                            <span class="pcard__badge">Supabase</span>
-                            <span class="pcard__badge">Looker Studio</span>
-                        </div>
-                    </div>
-                </article>
+            <article class="hub-tile">
+                <img class="hub-tile__shot" data-shot-src="assets/samas_evidencia.webp" alt="">
+                <img class="hub-tile__logo" loading="lazy" src="assets/samas.png" alt="">
+                <div class="hub-tile__info">
+                    <span class="hub-tile__tag" data-en="Dashboard · Hospitality">Dashboard · Hospedaje</span>
+                    <h3 class="hub-tile__name"><button type="button" class="hub-tile__open" data-hub-open aria-haspopup="dialog">Hotel Samas</button></h3>
+                </div>
+                <div class="hub-detail" data-hub-detail hidden>
+                    <img class="hub-detail__shot" loading="lazy" src="assets/samas_evidencia.webp" alt="Evidencia del dashboard hotelero de Samas" data-alt-en="Samas hotel dashboard screenshot">
+                    <span class="hub-detail__eyebrow" data-en="Dashboard">Dashboard</span>
+                    <h3 data-en="Hotel Dashboard">Dashboard Hotelero</h3>
+                    <p class="hub-detail__desc" data-en="Operational analytics dashboard for Hotel Samas in Yucatán. Data extracted via the Cloudbeds (PMS) API, processed with Python, modeled in Supabase, and visualized in Looker Studio. Metrics: occupancy, revenue, and marketing campaign reach and conversion.">Dashboard de analítica operativa para Hotel Samas en Yucatán. Extracción de datos vía API de Cloudbeds (PMS), procesamiento con Python, modelado en Supabase y visualización en Looker Studio. Métricas: ocupación, ingresos, y alcance/conversión de campañas de marketing.</p>
+                    <div class="hub-detail__result"><span class="hub-detail__result-label" data-en="Result">Resultado</span><p data-en="Occupancy and revenue alongside campaign reach and conversion, in one dashboard.">Ocupación e ingresos junto al alcance y la conversión de las campañas, en un solo tablero.</p></div>
+                    <div class="hub-detail__stack"><span class="hub-chip">Python</span><span class="hub-chip">Cloudbeds API</span><span class="hub-chip">Supabase</span><span class="hub-chip">Looker Studio</span></div>
+                </div>
+            </article>
 
-                <article class="pcard">
-                    <div class="pcard__media">
-                        <img class="pcard__screenshot" loading="lazy" src="assets/trama_evidencia.png" alt="Evidencia del dashboard de reportería comercial">
-                        <img class="pcard__logo" loading="lazy" src="assets/trama.png" alt="Trama">
-                    </div>
-                    <div class="pcard__body">
-                        <span class="pcard__eyebrow" data-en="Dashboard">Dashboard</span>
-                        <h3 data-en="Commercial Reporting Dashboard">Dashboard de Reportería Comercial</h3>
-                        <p class="pcard__desc" data-en="Comprehensive reporting system for an event-venues company with 4 locations (Casa Faller, Kantoyná, Salina-Santa Lucía, Hunxectamán). Automatic daily sync from Kommo CRM and Meta Ads into Supabase via GitHub Actions. An 8-sheet dashboard: executive summary, sales funnel, conversion heatmap, and ROAS.">Sistema de reportería integral para empresa de venues de eventos con 4 sedes (Casa Faller, Kantoyná, Salina-Santa Lucía, Hunxectamán). Sincronización diaria automática desde Kommo CRM y Meta Ads hacia Supabase vía GitHub Actions. Dashboard con 8 hojas: resumen ejecutivo, funnel comercial, heatmap de conversión y ROAS.</p>
-                        <button type="button" class="pcard__case" data-toggle-desc aria-expanded="false">Ver más →</button>
-                        <div class="pcard__stack">
-                            <span class="pcard__badge">Python</span>
-                            <span class="pcard__badge">Supabase</span>
-                            <span class="pcard__badge">Looker Studio</span>
-                            <span class="pcard__badge">Kommo CRM</span>
-                            <span class="pcard__badge">Meta Ads API</span>
-                            <span class="pcard__badge">GitHub Actions</span>
-                        </div>
-                    </div>
-                </article>
+            <article class="hub-tile">
+                <img class="hub-tile__shot" data-shot-src="assets/casadelherrero_evidencia.webp" alt="">
+                <img class="hub-tile__logo" loading="lazy" src="assets/casadelherrero.png" alt="">
+                <div class="hub-tile__info">
+                    <span class="hub-tile__tag" data-en="Dashboard · Sales">Dashboard · Comercial</span>
+                    <h3 class="hub-tile__name"><button type="button" class="hub-tile__open" data-hub-open aria-haspopup="dialog">Casa del Herrero · Ventas</button></h3>
+                </div>
+                <div class="hub-detail" data-hub-detail hidden>
+                    <img class="hub-detail__shot" loading="lazy" src="assets/casadelherrero_evidencia.webp" alt="Evidencia del dashboard de ventas" data-alt-en="Sales dashboard screenshot">
+                    <span class="hub-detail__eyebrow" data-en="Dashboard">Dashboard</span>
+                    <h3 data-en="Sales Dashboard">Dashboard de Ventas</h3>
+                    <p class="hub-detail__desc" data-en="Sales dashboard with overall KPIs, per-branch analysis, and a geographic view of performance. Data pulled from Kommo CRM via Google Sheets.">Tablero comercial con KPIs generales, análisis por sucursal y visualización geográfica del desempeño. Datos desde Kommo CRM conectados vía Google Sheets.</p>
+                    <div class="hub-detail__result"><span class="hub-detail__result-label" data-en="Result">Resultado</span><p data-en="Sales performance visible by branch and by area, with data from Kommo CRM.">Desempeño comercial visible por sucursal y por zona, con datos de Kommo CRM.</p></div>
+                    <div class="hub-detail__stack"><span class="hub-chip">Looker Studio</span><span class="hub-chip">Kommo CRM</span><span class="hub-chip">Google Sheets</span><span class="hub-chip">Meta Ads</span></div>
+                </div>
+            </article>
 
-                <article class="pcard">
-                    <div class="pcard__media">
-                        <img class="pcard__screenshot" loading="lazy" src="assets/casadelherrero_evidencia.png" alt="Evidencia del dashboard de ventas">
-                        <img class="pcard__logo" loading="lazy" src="assets/casadelherrero.png" alt="La Casa del Herrero">
-                    </div>
-                    <div class="pcard__body">
-                        <span class="pcard__eyebrow" data-en="Dashboard">Dashboard</span>
-                        <h3 data-en="Sales Dashboard">Dashboard de Ventas</h3>
-                        <p class="pcard__desc" data-en="Sales dashboard with overall KPIs, per-branch analysis, and a geographic view of performance. Data pulled from Kommo CRM via Google Sheets.">Tablero comercial con KPIs generales, análisis por sucursal y visualización geográfica del desempeño. Datos desde Kommo CRM conectados vía Google Sheets.</p>
-                        <button type="button" class="pcard__case" data-toggle-desc aria-expanded="false">Ver más →</button>
-                        <div class="pcard__stack">
-                            <span class="pcard__badge">Looker Studio</span>
-                            <span class="pcard__badge">Kommo CRM</span>
-                            <span class="pcard__badge">Google Sheets</span>
-                            <span class="pcard__badge">Meta Ads</span>
-                        </div>
-                    </div>
-                </article>
+            <article class="hub-tile">
+                <img class="hub-tile__shot" data-shot-src="assets/bot_casadelherrero_evidencia.webp" alt="">
+                <img class="hub-tile__logo" loading="lazy" src="assets/casadelherrero.png" alt="">
+                <div class="hub-tile__info">
+                    <span class="hub-tile__tag" data-en="CRM · WhatsApp">CRM · WhatsApp</span>
+                    <h3 class="hub-tile__name"><button type="button" class="hub-tile__open" data-hub-open aria-haspopup="dialog">Casa del Herrero · Bot</button></h3>
+                </div>
+                <div class="hub-detail" data-hub-detail hidden>
+                    <img class="hub-detail__shot" loading="lazy" src="assets/bot_casadelherrero_evidencia.webp" alt="Evidencia del bot de WhatsApp" data-alt-en="WhatsApp bot screenshot">
+                    <span class="hub-detail__eyebrow" data-en="CRM">CRM</span>
+                    <h3 data-en="CRM with WhatsApp Bot">CRM con Bot de WhatsApp</h3>
+                    <p class="hub-detail__desc" data-en="Full Kommo CRM setup with sales pipelines, a WhatsApp bot for automatic lead qualification, and a Make API integration for data syncing.">Configuración completa de Kommo CRM con pipelines de ventas, bot de WhatsApp para calificación automática de leads e integración vía API con Make para sincronización de datos.</p>
+                    <div class="hub-detail__result"><span class="hub-detail__result-label" data-en="Result">Resultado</span><p data-en="Leads are qualified automatically over WhatsApp.">Los leads se califican automáticamente por WhatsApp.</p></div>
+                    <div class="hub-detail__stack"><span class="hub-chip">Kommo CRM</span><span class="hub-chip">WhatsApp Business API</span><span class="hub-chip">Make</span><span class="hub-chip">Python</span></div>
+                </div>
+            </article>
 
-                <article class="pcard">
-                    <div class="pcard__media">
-                        <img class="pcard__screenshot" loading="lazy" src="assets/seneca_evidencia.png" alt="Evidencia de la automatización de CRM">
-                        <img class="pcard__logo" loading="lazy" src="assets/seneca.png" alt="Instituto Séneca">
-                    </div>
-                    <div class="pcard__body">
-                        <span class="pcard__eyebrow" data-en="CRM">CRM</span>
-                        <h3 data-en="CRM Automation">Automatización de CRM</h3>
-                        <p class="pcard__desc" data-en="Redesign of the lead management and sales follow-up process in Kommo CRM. Internal automations and a WordPress integration to capture prospects from forms directly into the pipeline.">Rediseño del proceso de gestión de leads y seguimiento comercial en Kommo CRM. Automatizaciones internas y conexión con WordPress para capturar prospectos desde formularios directamente al pipeline.</p>
-                        <button type="button" class="pcard__case" data-toggle-desc aria-expanded="false">Ver más →</button>
-                        <div class="pcard__stack">
-                            <span class="pcard__badge">Kommo CRM</span>
-                            <span class="pcard__badge">WordPress</span>
-                            <span class="pcard__badge">Automatizaciones</span>
-                        </div>
-                    </div>
-                </article>
+            <article class="hub-tile">
+                <img class="hub-tile__shot" data-shot-src="assets/odontho_evidencia.webp" alt="">
+                <img class="hub-tile__logo" loading="lazy" src="assets/odontho.png" alt="">
+                <div class="hub-tile__info">
+                    <span class="hub-tile__tag" data-en="Website · Dental care">Sitio web · Salud dental</span>
+                    <h3 class="hub-tile__name"><button type="button" class="hub-tile__open" data-hub-open aria-haspopup="dialog">OdonThó</button></h3>
+                </div>
+                <div class="hub-detail" data-hub-detail hidden>
+                    <img class="hub-detail__shot" loading="lazy" src="assets/odontho_evidencia.webp" alt="Evidencia del sitio y sistema de citas" data-alt-en="Website and booking system screenshot">
+                    <span class="hub-detail__eyebrow" data-en="Website">Sitio Web</span>
+                    <h3 data-en="Website &amp; Appointment System">Sitio Web y Sistema de Citas</h3>
+                    <p class="hub-detail__desc" data-en="Web platform for a specialty dental clinic in Mérida. A scheduling system connected live to Google Calendar: appointment booking with real availability, automatic event creation, logging to Google Sheets, and daily automated email reminders with WhatsApp integration.">Plataforma web para clínica dental de especialidades en Mérida. Sistema de agenda conectado en vivo a Google Calendar: reserva de citas con disponibilidad real, creación automática de eventos, registro en Google Sheets y recordatorios diarios automatizados por correo con integración a WhatsApp.</p>
+                    <div class="hub-detail__result"><span class="hub-detail__result-label" data-en="Result">Resultado</span><p data-en="Bookings with live availability, appointments logged automatically, and daily reminders.">Reservas con disponibilidad real, citas registradas automáticamente y recordatorios diarios.</p></div>
+                    <div class="hub-detail__stack"><span class="hub-chip">HTML/CSS/JS</span><span class="hub-chip">Google Apps Script</span><span class="hub-chip">Google Calendar API</span><span class="hub-chip">Google Sheets</span><span class="hub-chip">GitHub Pages</span><span class="hub-chip">WhatsApp API</span></div>
+                </div>
+            </article>
 
-                <article class="pcard">
-                    <div class="pcard__media">
-                        <img class="pcard__screenshot" loading="lazy" src="assets/bot_casadelherrero_evidencia.png" alt="Evidencia del bot de WhatsApp">
-                        <img class="pcard__logo" loading="lazy" src="assets/casadelherrero.png" alt="La Casa del Herrero">
-                    </div>
-                    <div class="pcard__body">
-                        <span class="pcard__eyebrow" data-en="CRM">CRM</span>
-                        <h3 data-en="CRM with WhatsApp Bot">CRM con Bot de WhatsApp</h3>
-                        <p class="pcard__desc" data-en="Full Kommo CRM setup with sales pipelines, a WhatsApp bot for automatic lead qualification, and a Make API integration for data syncing.">Configuración completa de Kommo CRM con pipelines de ventas, bot de WhatsApp para calificación automática de leads e integración vía API con Make para sincronización de datos.</p>
-                        <button type="button" class="pcard__case" data-toggle-desc aria-expanded="false">Ver más →</button>
-                        <div class="pcard__stack">
-                            <span class="pcard__badge">Kommo CRM</span>
-                            <span class="pcard__badge">WhatsApp Business API</span>
-                            <span class="pcard__badge">Make</span>
-                            <span class="pcard__badge">Python</span>
-                        </div>
-                    </div>
-                </article>
+            <article class="hub-tile">
+                <img class="hub-tile__shot" data-shot-src="assets/seneca_evidencia.webp" alt="">
+                <img class="hub-tile__logo" loading="lazy" src="assets/seneca.png" alt="">
+                <div class="hub-tile__info">
+                    <span class="hub-tile__tag" data-en="CRM · Education">CRM · Educación</span>
+                    <h3 class="hub-tile__name"><button type="button" class="hub-tile__open" data-hub-open aria-haspopup="dialog">Instituto Séneca</button></h3>
+                </div>
+                <div class="hub-detail" data-hub-detail hidden>
+                    <img class="hub-detail__shot" loading="lazy" src="assets/seneca_evidencia.webp" alt="Evidencia de la automatización de CRM" data-alt-en="CRM automation screenshot">
+                    <span class="hub-detail__eyebrow" data-en="CRM">CRM</span>
+                    <h3 data-en="CRM Automation">Automatización de CRM</h3>
+                    <p class="hub-detail__desc" data-en="Redesign of the lead management and sales follow-up process in Kommo CRM. Internal automations and a WordPress integration to capture prospects from forms directly into the pipeline.">Rediseño del proceso de gestión de leads y seguimiento comercial en Kommo CRM. Automatizaciones internas y conexión con WordPress para capturar prospectos desde formularios directamente al pipeline.</p>
+                    <div class="hub-detail__result"><span class="hub-detail__result-label" data-en="Result">Resultado</span><p data-en="Web form prospects go straight into the pipeline.">Los prospectos de los formularios web llegan directo al pipeline.</p></div>
+                    <div class="hub-detail__stack"><span class="hub-chip">Kommo CRM</span><span class="hub-chip">WordPress</span><span class="hub-chip">Automatizaciones</span></div>
+                </div>
+            </article>
 
-                <article class="pcard">
-                    <div class="pcard__media">
-                        <img class="pcard__screenshot" loading="lazy" src="assets/odontho_evidencia.png" alt="Evidencia del sitio y sistema de citas">
-                        <img class="pcard__logo" loading="lazy" src="assets/odontho.png" alt="OdonThó">
-                    </div>
-                    <div class="pcard__body">
-                        <span class="pcard__eyebrow" data-en="Website">Sitio Web</span>
-                        <h3 data-en="Website &amp; Appointment System">Sitio Web y Sistema de Citas</h3>
-                        <p class="pcard__desc" data-en="Web platform for a specialty dental clinic in Mérida. A scheduling system connected live to Google Calendar: appointment booking with real availability, automatic event creation, logging to Google Sheets, and daily automated email reminders with WhatsApp integration.">Plataforma web para clínica dental de especialidades en Mérida. Sistema de agenda conectado en vivo a Google Calendar: reserva de citas con disponibilidad real, creación automática de eventos, registro en Google Sheets y recordatorios diarios automatizados por correo con integración a WhatsApp.</p>
-                        <button type="button" class="pcard__case" data-toggle-desc aria-expanded="false">Ver más →</button>
-                        <div class="pcard__stack">
-                            <span class="pcard__badge">HTML/CSS/JS</span>
-                            <span class="pcard__badge">Google Apps Script</span>
-                            <span class="pcard__badge">Google Calendar API</span>
-                            <span class="pcard__badge">Google Sheets</span>
-                            <span class="pcard__badge">GitHub Pages</span>
-                            <span class="pcard__badge">WhatsApp API</span>
-                        </div>
-                    </div>
-                </article>
+            <article class="hub-tile">
+                <img class="hub-tile__shot" data-shot-src="assets/salama_evidencia.webp" alt="">
+                <img class="hub-tile__logo" loading="lazy" src="assets/salama.png" alt="">
+                <div class="hub-tile__info">
+                    <span class="hub-tile__tag" data-en="CRM · Real estate">CRM · Inmobiliario</span>
+                    <h3 class="hub-tile__name"><button type="button" class="hub-tile__open" data-hub-open aria-haspopup="dialog">SALAMA</button></h3>
+                </div>
+                <div class="hub-detail" data-hub-detail hidden>
+                    <img class="hub-detail__shot" loading="lazy" src="assets/salama_evidencia.webp" alt="Evidencia del CRM inmobiliario" data-alt-en="Real estate CRM screenshot">
+                    <span class="hub-detail__eyebrow" data-en="CRM">CRM</span>
+                    <h3 data-en="Real Estate CRM">CRM inmobiliario</h3>
+                    <p class="hub-detail__desc" data-en="Kommo CRM implementation for a real estate company: requirements gathering, sales pipeline design, automated bots for prospect follow-up, and role-based permission management.">Implementación de Kommo CRM para compañía inmobiliaria: levantamiento de requerimientos, diseño de pipelines de ventas, bots automatizados para seguimiento de prospectos y gestión de permisos por rol.</p>
+                    <div class="hub-detail__result"><span class="hub-detail__result-label" data-en="Result">Resultado</span><p data-en="Automated prospect follow-up with bots and role-based permissions.">Seguimiento de prospectos automatizado con bots y permisos por rol.</p></div>
+                    <div class="hub-detail__stack"><span class="hub-chip">Kommo CRM</span><span class="hub-chip">WhatsApp Bots</span><span class="hub-chip">Automatización de ventas</span></div>
+                </div>
+            </article>
 
-                <article class="pcard">
-                    <div class="pcard__media">
-                        <img class="pcard__screenshot" loading="lazy" src="assets/pronatura_evidencia.png" alt="Evidencia de la consultoría de datos">
-                        <img class="pcard__logo" loading="lazy" src="assets/pronatura.png" alt="Pronatura Península de Yucatán A.C.">
-                    </div>
-                    <div class="pcard__body">
-                        <span class="pcard__eyebrow" data-en="Consulting">Consultoría</span>
-                        <h3 data-en="Data Consulting">Consultoría de datos</h3>
-                        <p class="pcard__desc" data-en="Analysis and visualization of financial data (donations and expenses) for the Finance Department, coordinated with the accounting audit team to produce executive reports under social-sector transparency standards.">Análisis y visualización de datos financieros (donativos y egresos) para la Dirección de Finanzas, coordinado con auditoría contable para generar reportes ejecutivos bajo estándares de transparencia del sector social.</p>
-                        <button type="button" class="pcard__case" data-toggle-desc aria-expanded="false">Ver más →</button>
-                        <div class="pcard__stack">
-                            <span class="pcard__badge">Looker Studio</span>
-                            <span class="pcard__badge">Power BI</span>
-                            <span class="pcard__badge">Google Sheets</span>
-                        </div>
-                    </div>
-                </article>
+            <article class="hub-tile">
+                <img class="hub-tile__shot" data-shot-src="assets/pronatura_evidencia.webp" alt="">
+                <img class="hub-tile__logo" loading="lazy" src="assets/pronatura.png" alt="">
+                <div class="hub-tile__info">
+                    <span class="hub-tile__tag" data-en="Consulting · Environment">Consultoría · Medio ambiente</span>
+                    <h3 class="hub-tile__name"><button type="button" class="hub-tile__open" data-hub-open aria-haspopup="dialog">Pronatura</button></h3>
+                </div>
+                <div class="hub-detail" data-hub-detail hidden>
+                    <img class="hub-detail__shot" loading="lazy" src="assets/pronatura_evidencia.webp" alt="Evidencia de la consultoría de datos" data-alt-en="Data consulting screenshot">
+                    <span class="hub-detail__eyebrow" data-en="Consulting">Consultoría</span>
+                    <h3 data-en="Data Consulting">Consultoría de datos</h3>
+                    <p class="hub-detail__desc" data-en="Analysis and visualization of financial data (donations and expenses) for the Finance Department, coordinated with the accounting audit team to produce executive reports under social-sector transparency standards.">Análisis y visualización de datos financieros (donativos y egresos) para la Dirección de Finanzas, coordinado con auditoría contable para generar reportes ejecutivos bajo estándares de transparencia del sector social.</p>
+                    <div class="hub-detail__result"><span class="hub-detail__result-label" data-en="Result">Resultado</span><p data-en="Executive reports on donations and expenses under transparency standards.">Reportes ejecutivos de donativos y egresos bajo estándares de transparencia.</p></div>
+                    <div class="hub-detail__stack"><span class="hub-chip">Looker Studio</span><span class="hub-chip">Power BI</span><span class="hub-chip">Google Sheets</span></div>
+                </div>
+            </article>
 
-                <article class="pcard">
-                    <div class="pcard__media">
-                        <img class="pcard__screenshot" loading="lazy" src="assets/cisnerosgomez_evidencia.png" alt="Evidencia de la consultoría IT">
-                        <img class="pcard__logo" loading="lazy" src="assets/cisnerosgomez.png" alt="Cisneros Gómez y Asociados, S.C.P.">
-                    </div>
-                    <div class="pcard__body">
-                        <span class="pcard__eyebrow" data-en="Consulting">Consultoría</span>
-                        <h3 data-en="IT Consulting">Consultoría IT</h3>
-                        <p class="pcard__desc" data-en="Technology infrastructure modernization for an accounting firm: migrating a physical server to the cloud, redesigning access permissions, a formal backup policy, and training for the internal team.">Modernización de infraestructura tecnológica para firma contable: migración de servidor físico a la nube, rediseño de permisos de acceso, política de respaldos y capacitación al equipo interno.</p>
-                        <button type="button" class="pcard__case" data-toggle-desc aria-expanded="false">Ver más →</button>
-                        <div class="pcard__stack">
-                            <span class="pcard__badge">Infraestructura cloud</span>
-                            <span class="pcard__badge">Gestión de accesos</span>
-                            <span class="pcard__badge">Seguridad de la información</span>
-                        </div>
-                    </div>
-                </article>
+            <article class="hub-tile">
+                <img class="hub-tile__shot" data-shot-src="assets/cisnerosgomez_evidencia.webp" alt="">
+                <img class="hub-tile__logo" loading="lazy" src="assets/cisnerosgomez.png" alt="">
+                <div class="hub-tile__info">
+                    <span class="hub-tile__tag" data-en="Consulting · Accounting">Consultoría · Contable</span>
+                    <h3 class="hub-tile__name"><button type="button" class="hub-tile__open" data-hub-open aria-haspopup="dialog">Cisneros Gómez</button></h3>
+                </div>
+                <div class="hub-detail" data-hub-detail hidden>
+                    <img class="hub-detail__shot" loading="lazy" src="assets/cisnerosgomez_evidencia.webp" alt="Evidencia de la consultoría IT" data-alt-en="IT consulting screenshot">
+                    <span class="hub-detail__eyebrow" data-en="Consulting">Consultoría</span>
+                    <h3 data-en="IT Consulting">Consultoría IT</h3>
+                    <p class="hub-detail__desc" data-en="Technology infrastructure modernization for an accounting firm: migrating a physical server to the cloud, redesigning access permissions, a formal backup policy, and training for the internal team.">Modernización de infraestructura tecnológica para firma contable: migración de servidor físico a la nube, rediseño de permisos de acceso, política de respaldos y capacitación al equipo interno.</p>
+                    <div class="hub-detail__result"><span class="hub-detail__result-label" data-en="Result">Resultado</span><p data-en="Physical server migrated to the cloud, with redesigned permissions and a backup policy.">Servidor físico migrado a la nube, con permisos rediseñados y política de respaldos.</p></div>
+                    <div class="hub-detail__stack"><span class="hub-chip">Infraestructura cloud</span><span class="hub-chip">Gestión de accesos</span><span class="hub-chip">Seguridad de la información</span></div>
+                </div>
+            </article>
 
-                <article class="pcard">
-                    <div class="pcard__media">
-                        <img class="pcard__screenshot" loading="lazy" src="assets/salama_evidencia.png" alt="Evidencia del CRM inmobiliario">
-                        <img class="pcard__logo" loading="lazy" src="assets/salama.png" alt="SALAMA Premium Living">
-                    </div>
-                    <div class="pcard__body">
-                        <span class="pcard__eyebrow" data-en="CRM">CRM</span>
-                        <h3 data-en="Real Estate CRM">CRM inmobiliario</h3>
-                        <p class="pcard__desc" data-en="Kommo CRM implementation for a real estate company: requirements gathering, sales pipeline design, automated bots for prospect follow-up, and role-based permission management.">Implementación de Kommo CRM para compañía inmobiliaria: levantamiento de requerimientos, diseño de pipelines de ventas, bots automatizados para seguimiento de prospectos y gestión de permisos por rol.</p>
-                        <button type="button" class="pcard__case" data-toggle-desc aria-expanded="false">Ver más →</button>
-                        <div class="pcard__stack">
-                            <span class="pcard__badge">Kommo CRM</span>
-                            <span class="pcard__badge">WhatsApp Bots</span>
-                            <span class="pcard__badge">Automatización de ventas</span>
-                        </div>
-                    </div>
-                </article>
+            <article class="hub-tile">
+                <img class="hub-tile__logo hub-tile__logo--contain" loading="lazy" src="assets/sinbio.webp" alt="">
+                <div class="hub-tile__info">
+                    <span class="hub-tile__tag" data-en="Consulting · Water">Consultoría · Agua</span>
+                    <h3 class="hub-tile__name"><button type="button" class="hub-tile__open" data-hub-open aria-haspopup="dialog">SINBIO</button></h3>
+                </div>
+                <div class="hub-detail" data-hub-detail hidden>
+                    <span class="hub-detail__eyebrow" data-en="Consulting">Consultoría</span>
+                    <h3 data-en="App development consulting">Consultoría para desarrollo de app</h3>
+                    <p class="hub-detail__desc" data-en="Consulting for the person developing SINBIO's service-order and reporting app. SINBIO is a water engineering and biotechnology company in southeastern Mexico.">Consultoría a quien desarrolla la app de órdenes de servicio y reportes de SINBIO, empresa de ingeniería y biotecnología del agua en el Sureste de México.</p>
+                    <div class="hub-detail__stack"><span class="hub-chip" data-en="Service orders">Órdenes de servicio</span><span class="hub-chip" data-en="Reports">Reportes</span></div>
+                </div>
+            </article>
 
-            </div>
-        </div>
-        <button type="button" class="carousel__arrow carousel__arrow--next" data-pcarousel-next aria-label="Siguiente" data-aria-en="Next">&#8250;</button>
-        <div class="pcarousel__progress" data-pcarousel-progress role="progressbar" aria-valuemin="1" aria-label="Progreso de proyectos" data-aria-en="Projects progress">
-            <div class="pcarousel__progress-fill" data-pcarousel-progress-fill></div>
+            <article class="hub-tile">
+                <img class="hub-tile__logo" loading="lazy" src="assets/dentilux.png" alt="">
+                <div class="hub-tile__info">
+                    <span class="hub-tile__tag" data-en="Brand · Dental care">Marca · Salud dental</span>
+                    <h3 class="hub-tile__name"><button type="button" class="hub-tile__open" data-hub-open aria-haspopup="dialog">Dentilux</button></h3>
+                </div>
+                <div class="hub-detail" data-hub-detail hidden>
+                    <span class="hub-detail__eyebrow" data-en="Brand">Marca</span>
+                    <h3 data-en="Brand identity">Identidad de marca</h3>
+                    <p class="hub-detail__desc" data-en="Logo redesign and brand identity manual for a dental clinic, with files ready for print, social media, web, and IMPI trademark registration.">Rediseño de logo y manual de identidad para una clínica dental, con archivos listos para imprenta, redes, web y registro ante el IMPI.</p>
+                    <div class="hub-detail__stack"><span class="hub-chip" data-en="Logo">Logo</span><span class="hub-chip" data-en="Brand manual">Manual de identidad</span></div>
+                </div>
+            </article>
         </div>
     </div>
+    <dialog class="hub-dialog" data-hub-dialog aria-labelledby="hub-dialog-title">
+        <button type="button" class="hub-dialog__close" data-hub-close aria-label="Cerrar" data-aria-en="Close">&times;</button>
+        <div class="hub-dialog__content" data-hub-content></div>
+        <div class="hub-dialog__cta">
+            <strong data-en="Need something similar?">¿Necesitas algo similar?</strong>
+            <a href="https://wa.me/529991304016?text=Hola%20Gilberto%2C%20me%20gustar%C3%ADa%20platicar%20sobre%20un%20proyecto%20de%20CRM%2Fautomatizaci%C3%B3n%2Fdashboards" data-href-en="https://wa.me/529991304016?text=Hi%20Gilberto%2C%20I%27d%20like%20to%20talk%20about%20a%20CRM%2Fautomation%2Fdashboards%20project" target="_blank" rel="noopener" class="btn btn--primary" data-en="Book a meeting →">Agendar reunión →</a>
+        </div>
+    </dialog>
     <div class="container">
         <div class="proyectos-cta">
             <div class="proyectos-cta__icon">
@@ -346,7 +351,7 @@
                 <strong data-en="Have a project in mind?">¿Tienes un proyecto en mente?</strong>
                 <span data-en="Let's talk about how I can help make it real.">Hablemos sobre cómo puedo ayudarte a convertirlo en realidad.</span>
             </div>
-            <a href="mailto:gilbertomireles@hotmail.com" class="btn btn--outline" data-en="Book a meeting →">Agendar reunión →</a>
+            <a href="https://wa.me/529991304016?text=Hola%20Gilberto%2C%20me%20gustar%C3%ADa%20platicar%20sobre%20un%20proyecto%20de%20CRM%2Fautomatizaci%C3%B3n%2Fdashboards" data-href-en="https://wa.me/529991304016?text=Hi%20Gilberto%2C%20I%27d%20like%20to%20talk%20about%20a%20CRM%2Fautomation%2Fdashboards%20project" target="_blank" rel="noopener" class="btn btn--outline" data-en="Book a meeting →">Agendar reunión →</a>
         </div>
     </div>
 </section>
@@ -541,6 +546,6 @@
 </a>
 
 
-<script src="script.js?v=20260819"></script>
+<script src="script.js?v=20261103d"></script>
 </body>
 </html>

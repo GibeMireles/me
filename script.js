@@ -27,63 +27,85 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const pViewport = document.querySelector('.pcarousel__viewport');
-  const pTrack = document.querySelector('[data-pcarousel-track]');
-  const pPrevBtn = document.querySelector('[data-pcarousel-prev]');
-  const pNextBtn = document.querySelector('[data-pcarousel-next]');
-  const pProgress = document.querySelector('[data-pcarousel-progress]');
-  const pProgressFill = document.querySelector('[data-pcarousel-progress-fill]');
-  const PROGRESS_MAX_WIDTH = 160;
+  const hubDialog = document.querySelector('[data-hub-dialog]');
+  const hubContent = document.querySelector('[data-hub-content]');
+  if (hubDialog && hubContent) {
+    const openHubDetail = (button) => {
+      const tile = button.closest('.hub-tile');
+      const detail = tile.querySelector('[data-hub-detail]').cloneNode(true);
+      detail.hidden = false;
 
-  if (pViewport && pTrack && pPrevBtn && pNextBtn && pProgress && pProgressFill) {
-    const pCards = Array.from(pTrack.children);
+      const shot = detail.querySelector('.hub-detail__shot');
+      const media = document.createElement('div');
+      media.className = 'hub-dialog__media';
+      if (shot) {
+        media.appendChild(shot);
+      } else {
+        const logo = document.createElement('img');
+        logo.className = 'hub-dialog__logo';
+        logo.src = tile.querySelector('.hub-tile__logo').getAttribute('src');
+        logo.alt = '';
+        media.appendChild(logo);
+      }
 
-    let cardUnit = pViewport.clientWidth;
-    let cardsPerView = 1;
-    let pageScrollAmount = pViewport.clientWidth;
-    let pageCount = 1;
+      const title = document.createElement('h2');
+      title.id = 'hub-dialog-title';
+      title.textContent = button.textContent;
 
-    const measure = () => {
-      cardUnit = pCards.length < 2
-        ? pViewport.clientWidth
-        : pCards[1].getBoundingClientRect().left - pCards[0].getBoundingClientRect().left;
-      cardsPerView = Math.max(1, Math.round(pViewport.clientWidth / cardUnit));
-      pageScrollAmount = cardUnit * cardsPerView;
-      pageCount = Math.max(1, Math.ceil(pCards.length / cardsPerView));
-      pProgress.setAttribute('aria-valuemax', pageCount);
+      const body = document.createElement('div');
+      body.className = 'hub-dialog__body';
+      body.appendChild(title);
+      body.append(...detail.childNodes);
+
+      hubContent.replaceChildren(media, body);
+      hubDialog.showModal();
+      hubDialog.scrollTop = 0;
     };
 
-    const updateProgress = () => {
-      const page = Math.min(pageCount - 1, Math.round(pTrack.scrollLeft / pageScrollAmount));
-      pProgressFill.style.width = `${((page + 1) / pageCount) * PROGRESS_MAX_WIDTH}px`;
-      pProgress.setAttribute('aria-valuenow', page + 1);
+    document.querySelectorAll('[data-hub-open]').forEach((button) => {
+      button.addEventListener('click', () => openHubDetail(button));
+    });
+
+    hubDialog.querySelector('[data-hub-close]').addEventListener('click', () => hubDialog.close());
+    hubDialog.addEventListener('click', (e) => {
+      if (e.target === hubDialog) hubDialog.close();
+    });
+    hubDialog.addEventListener('close', () => hubContent.replaceChildren());
+  }
+
+  const hubGrid = document.querySelector('.hub-grid');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (hubGrid) {
+    const hubTiles = Array.from(hubGrid.querySelectorAll('.hub-tile'));
+    const canHover = window.matchMedia('(hover: hover)').matches;
+
+    const loadShot = (tile) => {
+      const shot = tile.querySelector('[data-shot-src]');
+      if (shot && !shot.getAttribute('src')) {
+        shot.setAttribute('src', shot.dataset.shotSrc);
+      }
     };
 
-    const refresh = () => {
-      measure();
-      updateProgress();
-    };
-
-    pPrevBtn.addEventListener('click', () => {
-      pTrack.scrollBy({ left: -pageScrollAmount, behavior: 'smooth' });
-    });
-    pNextBtn.addEventListener('click', () => {
-      pTrack.scrollBy({ left: pageScrollAmount, behavior: 'smooth' });
+    hubTiles.forEach((tile, i) => {
+      tile.style.setProperty('--hub-i', i);
+      tile.addEventListener('pointerenter', () => loadShot(tile));
+      tile.addEventListener('focusin', () => loadShot(tile));
     });
 
-    let pScrollTimeout;
-    pTrack.addEventListener('scroll', () => {
-      clearTimeout(pScrollTimeout);
-      pScrollTimeout = setTimeout(updateProgress, 100);
-    });
-
-    let pResizeTimeout;
-    window.addEventListener('resize', () => {
-      clearTimeout(pResizeTimeout);
-      pResizeTimeout = setTimeout(refresh, 200);
-    });
-
-    refresh();
+    if ('IntersectionObserver' in window) {
+      if (!prefersReducedMotion) hubGrid.classList.add('is-waiting');
+      const gridObserver = new IntersectionObserver((entries, observer) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        hubGrid.classList.remove('is-waiting');
+        if (!prefersReducedMotion) hubGrid.classList.add('is-entering');
+        if (!canHover) {
+          hubTiles.filter((_, i) => i % 2 === 0).forEach(loadShot);
+        }
+      }, { threshold: 0.1 });
+      gridObserver.observe(hubGrid);
+    }
   }
 
   const navLinks = document.querySelectorAll('.nav a[href^="#"]');
@@ -112,28 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach((section) => observer.observe(section));
   }
 
-  const toggleLabels = {
-    es: { collapsed: 'Ver más →', expanded: 'Ver menos' },
-    en: { collapsed: 'Read more →', expanded: 'Read less' },
-  };
-
-  const updateToggleLabel = (button) => {
-    const expanded = button.getAttribute('aria-expanded') === 'true';
-    const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
-    button.textContent = expanded ? toggleLabels[lang].expanded : toggleLabels[lang].collapsed;
-  };
-
-  document.querySelectorAll('[data-toggle-desc]').forEach((button) => {
-    const desc = button.previousElementSibling;
-    if (!desc) return;
-
-    button.addEventListener('click', () => {
-      const expanded = desc.classList.toggle('is-expanded');
-      button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-      updateToggleLabel(button);
-    });
-  });
-
   const LANG_KEY = 'site-lang';
 
   const applyLanguage = (lang) => {
@@ -144,6 +144,13 @@ document.addEventListener('DOMContentLoaded', () => {
         el.dataset.es = el.textContent;
       }
       el.textContent = lang === 'en' ? el.dataset.en : el.dataset.es;
+    });
+
+    document.querySelectorAll('[data-alt-en]').forEach((el) => {
+      if (!el.dataset.altEs) {
+        el.dataset.altEs = el.getAttribute('alt');
+      }
+      el.setAttribute('alt', lang === 'en' ? el.dataset.altEn : el.dataset.altEs);
     });
 
     document.querySelectorAll('[data-aria-en]').forEach((el) => {
@@ -167,7 +174,6 @@ document.addEventListener('DOMContentLoaded', () => {
       el.setAttribute('href', lang === 'en' ? el.dataset.hrefEn : el.dataset.hrefEs);
     });
 
-    document.querySelectorAll('[data-toggle-desc]').forEach(updateToggleLabel);
 
     const langToggle = document.getElementById('lang-toggle');
     if (langToggle) {
