@@ -14,7 +14,7 @@ Sitio 100% estático — sin frameworks, sin build tools, sin backend.
 
 - `index.html` — todo el markup, sección por sección
 - `style.css` — todos los estilos (variables CSS al inicio del archivo)
-- `script.js` — scroll suave, carruseles, indicador de sección activa en el nav
+- `script.js` — scroll suave, carrusel de Servicios, mosaico de Proyectos, indicador de sección activa en el nav
 - `assets/` — foto de perfil y logos de clientes (ya optimizados/recortados)
 
 **Cache-busting:** `index.html` referencia `style.css?v=YYYYMMDD` y
@@ -41,11 +41,12 @@ python -m http.server 8000
 1. **Hero** — nombre, título, frase de valor, CTA "Conectemos"
 2. **Sobre mí** (`#sobre-mi`) — foto + bio
 3. **Servicios** (`#servicios`) — carrusel horizontal con flechas, 4 tarjetas con ícono
-4. **Proyectos** (`#proyectos`) — carrusel paginado (puntos + flechas, sin auto-scroll),
-   tarjetas con captura real del dashboard/entregable arriba, logo del cliente
-   superpuesto, categoría, título, descripción truncada a 2 líneas con
-   "Ver más →", stack con badges de color, y un banner de CTA
-   ("¿Tienes un proyecto en mente?") al final de la sección
+4. **Proyectos** (`#proyectos`) — mosaico oscuro y compacto (4 columnas en
+   escritorio), con logo circular, etiqueta y nombre del cliente. Al pasar
+   el cursor se ilumina el borde y aparece la captura de fondo; al hacer
+   clic se abre el detalle con captura, descripción, resultado, herramientas
+   y botón a WhatsApp. Cierra con un banner de CTA ("¿Tienes un proyecto en
+   mente?") que también lleva a WhatsApp
 5. **Stack tecnológico** (`#stack`) — 4 tarjetas por categoría con ícono
 6. **Formación y certificaciones** (`#formacion`) — línea de tiempo (formación académica) + cuadrícula de chips (certificaciones)
 7. **Contacto** (`#contacto`) — email, LinkedIn, ubicación
@@ -184,20 +185,15 @@ Respeta `prefers-reduced-motion` (no se activa si está encendido).
 - **Carrusel simple** (`.carousel` en Servicios, usado con
   `[data-carousel-track]` + `[data-carousel-prev/next]`): las flechas
   desplazan el contenedor un 80% de su ancho. Lógica genérica en `script.js`.
-- **Carrusel paginado** (`.pcarousel` en Proyectos, con `.pcarousel__viewport`
-  + `.pcarousel__track` + `[data-pcarousel-track/prev/next/progress-fill]`):
-  a diferencia del carrusel simple, calcula cuántas tarjetas caben por
-  página (usando el ancho real de tarjeta+gap, no el ancho del viewport) y
-  muestra el avance con una sola línea delgada (`.pcarousel__progress-fill`,
-  máx. 160px) que crece según la página actual — sin contador numérico ni
-  contenedor/track de fondo, en vez de puntos — con muchos proyectos, una
-  fila de puntos se ve saturada tanto en desktop como en móvil. El
-  contenedor (`[data-pcarousel-progress]`) lleva `role="progressbar"` +
-  `aria-valuemin/max/now` (actualizados en cada scroll/resize) y
-  `aria-label` traducible, para no perder el indicador de posición en
-  lectores de pantalla al quitar el texto visible. Sin auto-scroll — es
-  100% manual (flechas o swipe táctil).
-- **Badges** (`.badge` genérico; `.pcard__badge` en Proyectos): píldora de
+- **Mosaico de Proyectos** (`.hub-grid` con `.hub-tile`): 4, 3, 2 y 1
+  columnas según el ancho (cortes en 1024, 820 y 560px). El contenido del
+  detalle vive oculto en cada mosaico (`[data-hub-detail]`) y `script.js` lo
+  copia a un único `<dialog>` al abrirlo, así que el cambio de idioma lo
+  sigue traduciendo. Las capturas de fondo (`data-shot-src`) se cargan al
+  pasar el cursor; en pantallas táctiles se cargan al llegar a la sección,
+  y solo las de los mosaicos impares, que se ven tenues. La entrada
+  escalonada respeta `prefers-reduced-motion`.
+- **Badges** (`.badge` genérico; `.hub-chip` en Proyectos): píldora de
   texto simple con fondo `--bg-alt` y borde — sin ícono ni punto de color
   (se quitaron por no aportar información y ocupar espacio extra en móvil).
 - **Cert-chip con logo** (`.cert-chip` en Formación): logo de la
@@ -249,9 +245,9 @@ Respeta `prefers-reduced-motion` (no se activa si está encendido).
 
 ## Cómo agregar un proyecto nuevo a "Proyectos"
 
-Cada proyecto es un `<article class="pcard">` dentro de
-`.pcarousel__track` (sin duplicados — el carrusel paginado no hace loop
-infinito, así que cada tarjeta va **una sola vez**). Al agregar uno:
+Cada proyecto es un `<article class="hub-tile">` dentro de `.hub-grid`.
+Conviene mantener un número de mosaicos múltiplo de 4 en escritorio para que
+no queden huecos en la última fila. Al agregar uno:
 
 1. **Logo del cliente** (`assets/<cliente>.png`): si te pasan un archivo,
    procésalo así antes de guardarlo:
@@ -268,15 +264,17 @@ infinito, así que cada tarjeta va **una sola vez**). Al agregar uno:
    - Si no hay logo disponible, usa `.project-card__icon-circle` (círculo
      con ícono SVG temático) en vez de dejarlo vacío o con iniciales — patrón
      usado antes de tener el logo real de Cisneros Gómez, por ejemplo.
-2. **Captura de evidencia** (`assets/<cliente>_evidencia.png`): un
+2. **Captura de evidencia** (`assets/<cliente>_evidencia.webp`): un
    screenshot real del dashboard/CRM/entregable — **no la inventes**, si no
    hay captura disponible pregunta antes de fabricar datos falsos para un
-   cliente real. Va en `.pcard__media` con `object-fit: cover;
-   object-position: center top` (deja pasar cualquier proporción/tamaño, se
-   recorta mostrando la parte de arriba).
+   cliente real. En el mosaico se recorta con `object-fit: cover; object-position: center
+   top`; en el detalle se muestra completa y sin agrandarla más que su tamaño
+   real, así que conviene que no sea muy pequeña. Si el cliente no tiene
+   captura, omite `.hub-tile__shot` y `.hub-detail__shot`: el detalle
+   mostrará el logo.
    - **Antes de guardarla, revisa si expone cifras reales (ingresos, montos,
      KPIs) o datos personales de terceros (nombres, teléfonos de leads o
-     empleados)** y difumínalos directamente en el PNG (no con CSS — un
+     empleados)** y difumínalos directamente en la imagen (no con CSS — un
      `filter: blur()` es solo cosmético, el archivo original seguiría
      teniendo el dato real). Usa `PIL.ImageFilter.GaussianBlur` sobre la
      región exacta (recórtala, aplícale blur, pégala de vuelta), con el
@@ -292,31 +290,31 @@ infinito, así que cada tarjeta va **una sola vez**). Al agregar uno:
      dispersos en una gráfica, un box angosto por barra/columna de datos)
      dejando bordes, labels y espacio en blanco intactos — más iteraciones,
      pero se ve intencional en vez de un parche.
-3. **HTML** — estructura de cada `.pcard`:
+3. **HTML** — estructura de cada `.hub-tile`:
    ```html
-   <article class="pcard">
-     <div class="pcard__media">
-       <img class="pcard__screenshot" loading="lazy" src="assets/cliente_evidencia.png" alt="...">
-       <img class="pcard__logo" loading="lazy" src="assets/cliente.png" alt="Cliente"><!-- círculo de 68px, superpuesto sobre la esquina inferior izq. de la captura -->
+   <article class="hub-tile">
+     <img class="hub-tile__shot" data-shot-src="assets/cliente_evidencia.webp" alt="">
+     <img class="hub-tile__logo" loading="lazy" src="assets/cliente.png" alt="">
+     <div class="hub-tile__info">
+       <span class="hub-tile__tag" data-en="Dashboard · Sector">Dashboard · Sector</span>
+       <h3 class="hub-tile__name"><button type="button" class="hub-tile__open" data-hub-open aria-haspopup="dialog">Cliente</button></h3>
      </div>
-     <div class="pcard__body">
-       <span class="pcard__eyebrow" data-en="...">Dashboard|CRM|Sitio Web|Consultoría</span>
+     <div class="hub-detail" data-hub-detail hidden>
+       <img class="hub-detail__shot" loading="lazy" src="assets/cliente_evidencia.webp" alt="..." data-alt-en="...">
+       <span class="hub-detail__eyebrow" data-en="...">Dashboard|CRM|Sitio Web|Consultoría|Marca</span>
        <h3 data-en="...">Título</h3>
-       <p class="pcard__desc" data-en="...">Descripción</p>
-       <button type="button" class="pcard__case" data-toggle-desc aria-expanded="false">Ver más →</button>
-       <div class="pcard__stack">
-         <span class="pcard__badge">Herramienta</span>
-       </div>
+       <p class="hub-detail__desc" data-en="...">Descripción</p>
+       <div class="hub-detail__result"><span class="hub-detail__result-label" data-en="Result">Resultado</span><p data-en="...">Resultado real, sin inventar cifras</p></div>
+       <div class="hub-detail__stack"><span class="hub-chip">Herramienta</span></div>
      </div>
    </article>
    ```
-   El texto inicial del botón `Ver más →` no importa mucho — `script.js` lo
-   sobreescribe según idioma/estado al cargar.
-4. Después de agregar/quitar tarjetas, la paginación por puntos se recalcula
-   sola en el próximo `resize`/carga — no hay que tocar nada más.
-5. **Traducción:** agrega `data-en="..."` a `.pcard__eyebrow`, `h3` y
-   `.pcard__desc` (ver "Sistema de traducción" abajo) para que el toggle
-   ES/EN funcione en la tarjeta nueva.
+   Si el logo es horizontal, agrega `hub-tile__logo--contain` para que quepa
+   completo en el círculo (es el caso de SINBIO). El recuadro de resultado es
+   opcional: omítelo si no hay un resultado que se pueda afirmar.
+4. **Traducción:** agrega `data-en="..."` a los textos y `data-alt-en="..."`
+   a la captura del detalle (ver "Sistema de traducción" abajo) para que el
+   toggle ES/EN funcione en el mosaico nuevo.
 
 ## Logo del header
 
@@ -385,10 +383,7 @@ sobre la mancha en vez de integrarse con ella.
 - Las flechas de los carruseles se ocultan en `≤768px` (el swipe táctil
   nativo ya cubre esa función).
 - Todas las imágenes de logos y capturas de evidencia usan `loading="lazy"`.
-- En `≤700px`, `.pcard__stack` limita el bloque de badges a ~2 filas
-  (`max-height` + `overflow: hidden`) para que las tarjetas de Proyectos no
-  se alarguen demasiado en móvil — si un proyecto tiene muchas
-  herramientas, las que no caben en 2 filas simplemente no se muestran ahí.
+
 
 ## Despliegue
 
