@@ -419,3 +419,28 @@ antes de las iteraciones de esta sesión) están en:
 Sirven como referencia histórica de cómo arrancó el proyecto; el diseño
 actual (colores, layout de Proyectos y Formación, carruseles) evolucionó
 bastante desde ahí — este README refleja el estado actual.
+
+### 2026-11-03: Proyectos pasa de carrusel a mosaico
+
+Se publicó el rediseño de la sección para que se viera más tecnológica, se
+sumaron SINBIO y Dentilux, y "Agendar reunión" ahora lleva a WhatsApp.
+
+Lo que Gilberto decidió al revisar la vista previa, para no repetirlo:
+
+- **Compacto:** se descartó el proyecto estrella grande y el resumen en cada
+  mosaico porque ocupaban mucho espacio. Son 12 mosaicos iguales.
+- **Sin letra tipo código ni etiquetas verdes en mayúsculas:** "se ve muy de
+  Claude". Las etiquetas usan Open Sans en gris.
+- **Sin luces recorriendo los puntos del fondo ni brillo que siga al puntero:**
+  se probaron y no gustaron. El fondo de puntos queda quieto.
+- **Sí gustaron:** el borde iluminado y la captura al pasar el cursor, y el
+  detalle al hacer clic.
+- **Logos circulares en todos**, incluido el de SINBIO, aunque es horizontal.
+
+Las capturas se sirven en WebP. Las PNG siguen en `assets/` como originales y
+ya no se cargan en la página.
+
+Pendiente: probar en un celular real y sumar cifras reales a los recuadros de
+"Resultado", que hoy solo repiten lo que dicen las descripciones. SINBIO y
+Dentilux no llevan resultado porque no hay uno que se pueda afirmar. Un logo
+cuadrado de SINBIO se vería mejor en el círculo.
