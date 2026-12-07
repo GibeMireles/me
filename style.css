@@ -1115,3 +1115,131 @@ html:has(.hub-dialog[open]) {
     font-size: 0.95rem;
   }
 }
+
+/* ===== Borrador clientes (dic 2026): hero, Para quién, Cómo trabajo ===== */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.service-card p.service-card__tools {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.02em;
+}
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.audience-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 28px 26px;
+  box-shadow: var(--shadow);
+}
+
+.audience-card h3 {
+  font-size: 1.15rem;
+  color: var(--heading);
+  margin-bottom: 12px;
+}
+
+.audience-card p {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.audience-card p.audience-card__pain {
+  color: var(--accent-dark);
+  font-style: italic;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.step {
+  padding: 24px 22px;
+  background-color: var(--bg-alt);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+}
+
+.step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--accent-dark);
+  color: #FFFFFF;
+  font-family: var(--font-primary);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.step h3 {
+  font-size: 1.05rem;
+  color: var(--heading);
+  margin-bottom: 8px;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.steps__note {
+  margin-top: 28px;
+  text-align: center;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.testimonial {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+
+.testimonial blockquote {
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.testimonial figcaption {
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .audience-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .steps { grid-template-columns: 1fr; }
+}
