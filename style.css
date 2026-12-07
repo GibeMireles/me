@@ -1139,9 +1139,40 @@ html:has(.hub-dialog[open]) {
   align-items: start;
 }
 
+.who__intro {
+  position: sticky;
+  top: 100px;
+}
+
 .who__intro p {
   color: var(--muted);
   font-size: 1.02rem;
+}
+
+.who__facts {
+  list-style: none;
+  margin: 24px 0 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--card-border);
+}
+
+.who__facts li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 10px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.who__facts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-dark);
 }
 
 .who__list {
@@ -1255,6 +1286,7 @@ html:has(.hub-dialog[open]) {
 
 @media (max-width: 900px) {
   .who { grid-template-columns: 1fr; gap: 24px; }
+  .who__intro { position: static; }
   .timeline-steps { grid-template-columns: 1fr; gap: 24px; }
   .timeline-steps::before { top: 22px; bottom: 22px; left: 21px; right: auto; width: 2px; height: auto; }
   .timeline-step { padding-left: 64px; }
