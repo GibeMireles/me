@@ -444,3 +444,29 @@ Pendiente: probar en un celular real y sumar cifras reales a los recuadros de
 "Resultado", que hoy solo repiten lo que dicen las descripciones. SINBIO y
 Dentilux no llevan resultado porque no hay uno que se pueda afirmar. Un logo
 cuadrado de SINBIO se vería mejor en el círculo.
+
+### 2026-12-09: encabezado centrado en CRM y datos, y tarjeta en "Con quién trabajo"
+
+Gilberto empezó a mandar el enlace a contactos de empleos pasados, de empresas
+que gestionan leads en CRM. "Tu área de TI" no cuadraba con el mensaje (CRM,
+dashboards, automatización) y a quien ya es de TI en esas empresas le podía
+sonar a "te vengo a reemplazar". Además, LinkedIn ya había dejado ese
+posicionamiento el 7 dic.
+
+- **Hero:** "Ordeno tus prospectos, conecto tus sistemas y te doy números
+  claros." Abajo: "CRM, automatización y dashboards para equipos comerciales.
+  En remoto, en español o inglés." Es el mismo texto del titular de LinkedIn.
+- **También cambiaron:** `<title>`, `og:title` y `og:description` (la vista previa
+  de WhatsApp/LinkedIn), el lema del logo ("CRM, IA y datos") y la descripción
+  del JSON-LD. Todo con su versión en inglés.
+- **"Área de TI" no se quitó:** quedó en el subtítulo de Cómo trabajo, para
+  equipos que no tienen área de TI.
+- **Con quién trabajo:** las filas (Pymes, Escuelas, Agencias) van dentro de una
+  tarjeta blanca con borde, radio de 16 px y sombra suave. Cada fila lleva un
+  número 01–03 con `counter()` y la solución lleva una flecha → en acento. Sin
+  cambios al HTML. El fondo de la sección se queda blanco porque Servicios, la
+  siguiente, ya es gris.
+- `style.css?v=20261209a`.
+
+WhatsApp guarda la vista previa en caché: para forzar la nueva, compartir
+`gibemireles.github.io/me/?v=2`.
