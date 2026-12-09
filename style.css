@@ -1177,21 +1177,42 @@ html:has(.hub-dialog[open]) {
 
 .who__list {
   list-style: none;
-  border-top: 1px solid var(--card-border);
+  counter-reset: who;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 8px 36px;
 }
 
 .who__row {
+  counter-increment: who;
   display: grid;
-  grid-template-columns: 200px 1fr;
-  column-gap: 32px;
-  row-gap: 6px;
-  padding: 26px 0;
+  grid-template-columns: 44px 1fr;
+  column-gap: 20px;
+  row-gap: 8px;
+  padding: 28px 0;
   border-bottom: 1px solid var(--card-border);
 }
 
+.who__row:last-child {
+  border-bottom: none;
+}
+
+.who__row::before {
+  content: counter(who, decimal-leading-zero);
+  grid-row: span 3;
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-dark);
+  padding-top: 0.25em;
+  transition: color 0.2s ease;
+}
+
 .who__row h3 {
-  grid-row: span 2;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   color: var(--heading);
 }
 
@@ -1202,6 +1223,19 @@ html:has(.hub-dialog[open]) {
 
 .who__row p.who__pain {
   color: var(--text);
+  font-weight: 600;
+}
+
+.who__row p:not(.who__pain) {
+  position: relative;
+  padding-left: 24px;
+}
+
+.who__row p:not(.who__pain)::before {
+  content: "\2192";
+  position: absolute;
+  left: 0;
+  color: var(--accent-dark);
   font-weight: 600;
 }
 
@@ -1294,6 +1328,6 @@ html:has(.hub-dialog[open]) {
 }
 
 @media (max-width: 560px) {
-  .who__row { grid-template-columns: 1fr; }
-  .who__row h3 { grid-row: auto; }
+  .who__list { padding: 4px 22px; }
+  .who__row { grid-template-columns: 32px 1fr; column-gap: 12px; padding: 22px 0; }
 }
